@@ -20,7 +20,12 @@ insert into investor values(2,"lohar","mumbai",1020,'2001-04-09'),
 
 select * from investor;
 
-alter table employee add column age int,add check(age<=50);
+-- 'employee', 'CREATE TABLE `employee` (\n  `e_id` int NOT NULL,\n  `empname` varchar(15) DEFAULT NULL,\n  `city` varchar(10) DEFAULT NULL,\n  `bdate` date DEFAULT NULL,\n  `age` int DEFAULT NULL,\n  `salary` int DEFAULT NULL,\n  `invest_no` int DEFAULT NULL,\n  PRIMARY KEY (`e_id`),\n  KEY `invest_no` (`invest_no`),\n  CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`invest_no`) REFERENCES `inv` (`invest_no`),\n  CONSTRAINT `employee_chk_1` CHECK ((`age` <= 50)),\n  CONSTRAINT `employee_chk_2` CHECK ((`salary` >= 10000))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci'
+
+
+alter table employee add constraint check(age<=50);
+show create table employee;
+alter table employee drop constraint employee_chk_1;
 alter table employee add column salary int,add check(salary>=10000);
 
 update employee set age=30 where empid=1;

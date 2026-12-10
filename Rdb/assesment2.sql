@@ -18,7 +18,7 @@ select Emp_no,E_name,Salary from employee where Designation='manager';
 select * from employee where Salary>10000;
 
 -- --------------3----------------------------------------------------
-select * from employee where datee>'1981-1-1' order by designation;
+select * from employee where datee>'1999-01-01' order by designation;
 
 -- ---------------4--------------------------------------------------
 alter table employee add experience int;
