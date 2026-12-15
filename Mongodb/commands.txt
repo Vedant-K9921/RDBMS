@@ -26,3 +26,10 @@ db.Employees.insertOne({
 })
 
 db.Employees.find({'idcard.haspancard':true})
+db.Employees.find({salary:{$lte:30000}})
+db.Employees.find({salary:{$ne:30000}})
+
+db.Employees.find({salary:{$gte:15000,$lte:30000}})
+db.Employees.find({Ename:{$nin:["Harsh", "Rahul"]}})
+db.Employees.find($and:[{salary:20000},{Ename:'Raj'}])
+db.Employees.updateMany({},{$inc:{salary:2000}})
