@@ -12,3 +12,17 @@ db.users.insertMany([
 ])
 db.users.find({ role: "Admin" })
 db.users.updateOne({ name: "Alice" }, { $set: { age: 29 } })
+db.Employees.findMany({Hobbies:'Singing'})
+db.Employees.updateOne({Ename:'Sanjay'})
+
+db.Employees.insertOne({
+  "name": "Rohan Kulkarni",
+  "role": "Software Developer",
+  "salary": 20000,
+  "id card": {
+    "haspancard": true,
+    "hasaadhaar": true
+  }
+})
+
+db.Employees.find({'idcard.haspancard':true})
