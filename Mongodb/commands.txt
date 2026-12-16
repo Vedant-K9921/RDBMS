@@ -33,3 +33,10 @@ db.Employees.find({salary:{$gte:15000,$lte:30000}})
 db.Employees.find({Ename:{$nin:["Harsh", "Rahul"]}})
 db.Employees.find($and:[{salary:20000},{Ename:'Raj'}])
 db.Employees.updateMany({},{$inc:{salary:2000}})
+
+db.Employees.find({}).skip(2).limit(2)
+db.Employees.find({}).sort({salary:1})
+
+db.Employees.aggregate([{$group:{_id:"$salary",count:{$sum:1}}}])
+
+db.Employees.updateOne({Ename: 'Sanjay'},{$push:{Hobbies:'basketball'}})
