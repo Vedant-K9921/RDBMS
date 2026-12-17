@@ -40,3 +40,8 @@ db.Employees.find({}).sort({salary:1})
 db.Employees.aggregate([{$group:{_id:"$salary",count:{$sum:1}}}])
 
 db.Employees.updateOne({Ename: 'Sanjay'},{$push:{Hobbies:'basketball'}})
+db.Employees.updateMany({name:{$in:['Girish','Raj','Anvi']}},
+{$push:{Hobbies:{$each:['Basketball','Photography']}}})
+
+db.Employees.find({$expr:{$gt:[{$size:$Hobbies},1]}})
+db.Employees.updateOne({Ename:'Raj'},{$set:{DOJ:new Date('2025-11-20')}})
