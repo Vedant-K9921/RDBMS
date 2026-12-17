@@ -45,3 +45,9 @@ db.Employees.updateMany({name:{$in:['Girish','Raj','Anvi']}},
 
 db.Employees.find({$expr:{$gt:[{$size:$Hobbies},1]}})
 db.Employees.updateOne({Ename:'Raj'},{$set:{DOJ:new Date('2025-11-20')}})
+
+db.Employees.find({$regex:/a/,$options:'i'})
+db.Employees.find({_id:ObjectId('6262726373'),},Name:1,salary:1,_id:0)
+
+db.Employees.updateMany({ID:{$in:[1,2]}},{$unset:{salary:''}})
+
